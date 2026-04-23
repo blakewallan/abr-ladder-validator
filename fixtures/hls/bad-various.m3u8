@@ -1,0 +1,18 @@
+#EXTM3U
+#EXT-X-VERSION:4
+
+# Intentionally broken fixture — each problem below is covered by a rule.
+# MISSING: #EXT-X-INDEPENDENT-SEGMENTS       (hls/independent-segments)
+# MISSING: audio media group definition       (hls/audio-group-defined)
+# 350k -> 2.8M gap is ~8x                     (hls/bandwidth-ratios)
+# "video/hi.m3u8" has no RESOLUTION          (hls/resolution-on-variant)
+# "video/4k.m3u8" has no CODECS              (hls/codecs-attribute)
+
+#EXT-X-STREAM-INF:BANDWIDTH=300000,AVERAGE-BANDWIDTH=270000,CODECS="avc1.64001f,mp4a.40.2",RESOLUTION=640x360,AUDIO="aac"
+video/low.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=350000,AVERAGE-BANDWIDTH=320000,CODECS="avc1.64001f,mp4a.40.2",RESOLUTION=854x480,AUDIO="aac"
+video/midlow.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=2800000,CODECS="avc1.640028,mp4a.40.2",AUDIO="aac"
+video/hi.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,AUDIO="aac",RESOLUTION=3840x2160
+video/4k.m3u8

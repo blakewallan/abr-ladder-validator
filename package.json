@@ -1,0 +1,54 @@
+{
+  "name": "abr-ladder-validator",
+  "version": "0.1.0",
+  "description": "Validate HLS master playlists and DASH MPDs against Apple HLS Authoring Specification and DASH-IF IOP guidelines.",
+  "author": "Blake Allan",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "bin": {
+    "abr-validate": "./dist/bin/abr-validate.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "validate": "tsx bin/abr-validate.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "hls",
+    "dash",
+    "abr",
+    "streaming",
+    "validator",
+    "m3u8",
+    "mpd",
+    "video",
+    "apple-hls",
+    "dash-if",
+    "qa"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "kleur": "^4.1.5",
+    "m3u8-parser": "^7.2.0",
+    "mpd-parser": "^1.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

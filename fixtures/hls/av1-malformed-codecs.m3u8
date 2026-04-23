@@ -1,0 +1,25 @@
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-INDEPENDENT-SEGMENTS
+
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aac",NAME="English",LANGUAGE="en",DEFAULT=YES,AUTOSELECT=YES,CHANNELS="2",URI="audio/en/aac.m3u8"
+
+# Missing tier character (M/H) — hls/av1-codec-string-well-formed should fire
+#EXT-X-STREAM-INF:BANDWIDTH=1500000,CODECS="av01.0.08.08,mp4a.40.2",RESOLUTION=1280x720,AUDIO="aac"
+av1/bad-no-tier.m3u8
+
+# Single-digit level (should be two-digit) — fires
+#EXT-X-STREAM-INF:BANDWIDTH=3000000,CODECS="av01.0.4M.08,mp4a.40.2",RESOLUTION=1920x1080,AUDIO="aac"
+av1/bad-single-digit-level.m3u8
+
+# 12-bit with Profile 0 — only Profile 2 (Professional) can carry 12-bit
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,CODECS="av01.0.16M.12,mp4a.40.2",RESOLUTION=3840x2160,AUDIO="aac",VIDEO-RANGE=PQ
+av1/bad-profile-bitdepth.m3u8
+
+# Reserved level idx (24–30) — fires
+#EXT-X-STREAM-INF:BANDWIDTH=8000000,CODECS="av01.0.25M.10,mp4a.40.2",RESOLUTION=3840x2160,AUDIO="aac"
+av1/bad-reserved-level.m3u8
+
+# Valid for contrast — full-form codec string with HDR10 CICP fields
+#EXT-X-STREAM-INF:BANDWIDTH=12000000,CODECS="av01.2.16M.10.0.112.09.16.09.0,mp4a.40.2",RESOLUTION=3840x2160,AUDIO="aac",VIDEO-RANGE=PQ
+av1/valid-hdr.m3u8

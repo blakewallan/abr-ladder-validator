@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011"
+     profiles="urn:mpeg:dash:profile:isoff-live:2011"
+     type="static"
+     minBufferTime="PT2S"
+     mediaPresentationDuration="PT30S">
+  <Period id="0" start="PT0S">
+    <AdaptationSet mimeType="video/mp4" codecs="avc1.640028" startWithSAP="1">
+      <Representation id="v1" bandwidth="1500000" width="1280" height="720" frameRate="24">
+        <BaseURL>video/720p/</BaseURL>
+        <SegmentBase indexRange="0-999"/>
+      </Representation>
+    </AdaptationSet>
+    <AdaptationSet mimeType="audio/mp4" codecs="mp4a.40.2" lang="en">
+      <Representation id="a1" bandwidth="128000" audioSamplingRate="48000">
+        <BaseURL>audio/en/</BaseURL>
+        <SegmentBase indexRange="0-999"/>
+      </Representation>
+    </AdaptationSet>
+  </Period>
+</MPD>
